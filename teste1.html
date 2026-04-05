@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Eu amo você</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;background:black;color:white;font-family:'Segoe UI';text-align:center;overflow-x:hidden;}
+
+.login {position:fixed;top:0;left:0;width:100%;height:100%;background:black;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;}
+.login input,.login button {padding:10px;border-radius:10px;border:none;margin-top:10px;text-align:center;}
+.login button {background:#ff4d6d;color:white;cursor:pointer;}
+
+h1 {margin-top:40px;font-size:42px;font-family:'Great Vibes';text-shadow:0 0 15px rgba(255,0,120,.8);}
+
+.contador {display:flex;justify-content:center;gap:20px;margin:40px;flex-wrap:wrap;}
+.bloco {background:#111;border-radius:15px;padding:20px;width:100px;box-shadow:0 0 25px rgba(255,0,80,.6);}
+.numero {font-size:32px;color:#ff2b2b;font-weight:bold;}
+
+/* GALERIA */
+.galeria {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:30px;}
+.foto {position:relative;cursor:pointer;overflow:hidden;border-radius:20px;}
+.foto img {width:100%;height:230px;object-fit:cover;transition:.4s;}
+.foto::after {content:'❤️';position:absolute;bottom:10px;right:15px;font-size:18px;opacity:.7;}
+.foto:hover img {transform:scale(1.1);filter:brightness(0.8);}
+
+/* MODAL */
+.modal {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:1000;}
+.modal img {max-width:90%;max-height:65%;border-radius:20px;box-shadow:0 0 40px rgba(255,0,120,.7);}
+
+.legenda {margin-top:15px;font-size:18px;color:#ddd;font-family:'Great Vibes';}
+
+.fechar {margin-top:15px;padding:10px 20px;border:none;border-radius:20px;background:#ff4d6d;color:white;cursor:pointer;}
+
+.nav {position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:white;cursor:pointer;user-select:none;}
+.nav.esq {left:20px;}
+.nav.dir {right:20px;}
+
+/* CORAÇÕES CAINDO */
+.coracao {position:fixed;top:-10px;color:#ff4d6d;animation: cair 5s linear infinite;}
+@keyframes cair {to {transform:translateY(110vh);}}
+
+.livro-container {display:flex;align-items:center;justify-content:center;gap:10px;margin:30px;}
+.livro {width:80%;max-width:500px;height:250px;position:relative;overflow:hidden;}
+.pagina {position:absolute;width:100%;height:100%;background:#111;border-radius:15px;display:flex;align-items:center;justify-content:center;padding:15px;opacity:0;transform:translateX(100%);transition:.5s;}
+.pagina.ativa {opacity:1;transform:translateX(0);}
+textarea {width:100%;height:100%;background:transparent;border:none;color:white;resize:none;}
+.seta {font-size:30px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+<h2>Digite a senha ❤️</h2>
+<p style="font-size:14px;color:#aaa;max-width:260px;text-align:center;">Primeiro dia que nos vimos... você se lembra?</p>
+<input type="password" id="senha">
+<button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="conteudo" style="display:none;">
+<h1 id="titulo"></h1>
+<div class="contador" id="contador"></div>
+
+<div class="galeria">
+<div class="foto" onclick="abrirModal(0)"><img src="foto1.jpg"></div>
+<div class="foto" onclick="abrirModal(1)"><img src="foto2.jpg"></div>
+<div class="foto" onclick="abrirModal(2)"><img src="foto3.jpg"></div>
+<div class="foto" onclick="abrirModal(3)"><img src="foto4.jpg"></div>
+<div class="foto" onclick="abrirModal(4)"><img src="foto5.jpg"></div>
+<div class="foto" onclick="abrirModal(5)"><img src="foto6.jpg"></div>
+</div>
+
+<div class="modal" id="modal">
+<div class="nav esq" onclick="anteriorFoto()">❮</div>
+<img id="imagemModal">
+<div class="nav dir" onclick="proximaFoto()">❯</div>
+<div class="legenda" id="legenda"></div>
+<button class="fechar" onclick="fecharModal()">Fechar ❤️</button>
+</div>
+
+<div class="livro-container">
+<div class="seta" onclick="voltarPagina()">⬅</div>
+<div class="livro">
+<div class="pagina ativa"><textarea placeholder="Página 1"></textarea></div>
+<div class="pagina"><textarea placeholder="Página 2"></textarea></div>
+<div class="pagina"><textarea placeholder="Página 3"></textarea></div>
+<div class="pagina"><textarea placeholder="Página 4"></textarea></div>
+</div>
+<div class="seta" onclick="proximaPagina()">➡</div>
+</div>
+</div>
+
+<script>
+function entrar(){
+const senha=document.getElementById('senha').value;
+if(senha==='2003'||senha==='20/03'||senha==='20-03'){
+document.getElementById('login').style.display='none';
+document.getElementById('conteudo').style.display='block';}
+else alert('Senha incorreta ❤️');}
+
+let paginaAtual=0;
+function proximaPagina(){const p=document.querySelectorAll('.pagina');p[paginaAtual].classList.remove('ativa');paginaAtual=(paginaAtual+1)%p.length;p[paginaAtual].classList.add('ativa');}
+function voltarPagina(){const p=document.querySelectorAll('.pagina');p[paginaAtual].classList.remove('ativa');paginaAtual=(paginaAtual-1+p.length)%p.length;p[paginaAtual].classList.add('ativa');}
+
+const fotos=["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg","foto6.jpg"];
+const legendas=[
+"Nosso começo ❤️",
+"Seu sorriso é tudo 😍",
+"Momentos que guardo comigo",
+"Você é minha paz 🌿",
+"A mais linda do mundo 💐",
+"Nós dois pra sempre ❤️"
+];
+let fotoAtual=0;
+
+function abrirModal(index){fotoAtual=index;document.getElementById('modal').style.display='flex';atualizarImagem();}
+function fecharModal(){document.getElementById('modal').style.display='none';}
+function atualizarImagem(){
+document.getElementById('imagemModal').src=fotos[fotoAtual];
+document.getElementById('legenda').innerText=legendas[fotoAtual];}
+function proximaFoto(){fotoAtual=(fotoAtual+1)%fotos.length;atualizarImagem();}
+function anteriorFoto(){fotoAtual=(fotoAtual-1+fotos.length)%fotos.length;atualizarImagem();}
+
+let startX=0;
+document.getElementById('modal').addEventListener('touchstart',e=>{startX=e.touches[0].clientX;});
+document.getElementById('modal').addEventListener('touchend',e=>{
+let endX=e.changedTouches[0].clientX;
+if(startX-endX>50) proximaFoto();
+if(endX-startX>50) anteriorFoto();});
+
+function criarBloco(v,t){return `<div class=\"bloco\"><div class=\"numero\">${v}</div><div>${t}</div></div>`}
+
+function atualizarContador(){
+const inicio=new Date('2026-03-20T23:00:00');
+const agora=new Date();
+const d=agora-inicio;
+const dias=Math.floor(d/(1000*60*60*24));
+const horas=Math.floor((d/(1000*60*60))%24);
+const minutos=Math.floor((d/(1000*60))%60);
+const segundos=Math.floor((d/1000)%60);
+
+document.getElementById('titulo').innerText=`Eu amo você há ${dias} dias ❤️`;
+document.getElementById('contador').innerHTML=
+criarBloco(dias,'Dias')+
+criarBloco(horas,'Horas')+
+criarBloco(minutos,'Min')+
+criarBloco(segundos,'Seg');}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+const textos=document.querySelectorAll('textarea');
+textos.forEach((t,i)=>{
+t.value=localStorage.getItem('p'+i)||'';
+t.addEventListener('input',()=>localStorage.setItem('p'+i,t.value));});
+
+// corações animados
+setInterval(()=>{
+const c=document.createElement('div');
+c.className='coracao';
+c.style.left=Math.random()*100+'vw';
+c.innerText='❤️';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),5000);
+},500);
+</script>
+
+</body>
+</html>
